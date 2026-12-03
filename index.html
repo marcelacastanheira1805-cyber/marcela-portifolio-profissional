@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio profissional de Marcela de Fatima Vilela Castanheira, Analista DHO, com experiência em educação corporativa, educação continuada, indicadores e negócios.">
+  <meta name="theme-color" content="#0b1220">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Marcela de Fatima Vilela Castanheira | Analista DHO">
+  <meta property="og:description" content="Educação corporativa, desenvolvimento de pessoas, indicadores e visão de negócios.">
+  <meta property="og:image" content="https://SEU-PROJETO.vercel.app/img/perfil.jpg">
+  <title>Marcela de Fatima Vilela Castanheira | Analista DHO</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --primary: #3b82f6;
+      --accent: #38bdf8;
+      --bg: #08111f;
+      --bg-soft: #0e1a2b;
+      --surface: #111f33;
+      --surface-2: #162840;
+      --text: #f3f7ff;
+      --muted: #b6c4d8;
+      --line: rgba(148, 163, 184, .19);
+      --shadow: 0 18px 48px rgba(0, 0, 0, .23);
+      --header: rgba(8, 17, 31, .88);
+      --tag-bg: rgba(37, 99, 235, .16);
+      --tag-border: rgba(56, 189, 248, .25);
+      --radius: 22px;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f4f8ff;
+      --bg-soft: #eaf1fb;
+      --surface: #ffffff;
+      --surface-2: #f2f7ff;
+      --text: #132238;
+      --muted: #4b5d75;
+      --line: rgba(30, 64, 110, .14);
+      --shadow: 0 16px 42px rgba(30, 64, 110, .10);
+      --header: rgba(244, 248, 255, .9);
+      --tag-bg: rgba(37, 99, 235, .09);
+      --tag-border: rgba(37, 99, 235, .22);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 85% 5%, rgba(14, 165, 233, .12), transparent 32rem),
+        radial-gradient(ellipse at 5% 30%, rgba(37, 99, 235, .10), transparent 28rem),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inter", sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .section { padding: 92px 0; }
+    .section-heading { margin-bottom: 34px; }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 9px;
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, .brand { font-family: "Poppins", sans-serif; }
+    h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 2.45rem);
+      line-height: 1.2;
+      letter-spacing: -.04em;
+    }
+    h2::after {
+      content: "";
+      display: block;
+      width: 72px;
+      height: 4px;
+      margin-top: 14px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+    p { color: var(--muted); margin: 0 0 14px; }
+    .gradient-text {
+      color: transparent;
+      background: linear-gradient(100deg, #60a5fa, #38bdf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    /* Navegação */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 1000;
+      background: var(--header);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+    .nav-wrap {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { font-size: 1rem; font-weight: 700; letter-spacing: -.03em; }
+    .brand span { color: var(--accent); }
+    .nav-actions { display: flex; align-items: center; gap: 16px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a {
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 600;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      display: inline-grid;
+      place-items: center;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      cursor: pointer;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .icon-btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .menu-toggle { display: none; }
+
+    /* Botões */
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: .93rem;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(110deg, #2563eb, #0284c7);
+      box-shadow: 0 10px 25px rgba(37, 99, 235, .24);
+    }
+    .btn-primary:hover { box-shadow: 0 14px 30px rgba(37, 99, 235, .34); }
+    .btn-outline {
+      color: var(--text);
+      border-color: var(--line);
+      background: var(--surface);
+    }
+    .btn-outline:hover { border-color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      min-height: 720px;
+      display: flex;
+      align-items: center;
+      padding: 130px 0 78px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: clamp(40px, 7vw, 90px);
+    }
+    .hero-copy .eyebrow { margin-bottom: 18px; }
+    .hero h1 {
+      max-width: 720px;
+      margin: 0 0 16px;
+      font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+    }
+    .hero-role { margin-bottom: 8px; color: var(--text); font-size: 1.2rem; font-weight: 700; }
+    .hero-location { display: flex; align-items: center; gap: 8px; margin-bottom: 22px; font-size: .95rem; }
+    .hero-description { max-width: 610px; margin-bottom: 28px; font-size: 1.06rem; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-visual { display: flex; justify-content: center; position: relative; }
+    .profile-frame {
+      width: min(360px, 78vw);
+      aspect-ratio: 1;
+      padding: 9px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--primary), var(--accent));
+      box-shadow: 0 25px 70px rgba(14, 165, 233, .2);
+    }
+    .profile-frame img {
+      width: 100%; height: 100%; object-fit: cover;
+      border: 7px solid var(--bg-soft); border-radius: 50%;
+    }
+    .visual-glow {
+      position: absolute; z-index: -1; width: 390px; height: 390px;
+      border-radius: 50%; background: rgba(37, 99, 235, .12); filter: blur(42px);
+    }
+
+    /* Sobre */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+    .panel, .skill-panel, .project-card, .timeline-card, .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .about-copy { padding: 30px; }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .about-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .highlight {
+      padding: 22px 18px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+    .highlight i { color: var(--accent); font-size: 1.25rem; margin-bottom: 12px; }
+    .highlight h3 { margin: 0 0 6px; font-size: 1rem; }
+    .highlight p { margin: 0; font-size: .88rem; }
+
+    /* Habilidades */
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .skill-panel { padding: 28px; }
+    .skill-panel h3 { margin: 0 0 18px; font-size: 1.12rem; }
+    .skill-panel h3 i { color: var(--accent); margin-right: 8px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      color: #bfdbfe;
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 600;
+    }
+    html[data-theme="light"] .tag { color: #1d4ed8; }
+
+    /* Projetos */
+    .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .project-card { overflow: hidden; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .project-card:hover { transform: translateY(-7px); border-color: rgba(56, 189, 248, .45); box-shadow: 0 24px 55px rgba(0, 0, 0, .22); }
+    .project-image { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface-2); }
+    .project-content { padding: 24px; }
+    .project-content h3 { margin: 0 0 9px; font-size: 1.25rem; }
+    .project-content p { margin-bottom: 17px; }
+    .project-content .tags { margin-bottom: 20px; }
+    .project-link { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font-weight: 700; font-size: .92rem; }
+    .project-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    /* Formação e certificados */
+    .timeline-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .timeline-card { padding: 28px; }
+    .timeline-card h3 { margin: 0 0 20px; font-size: 1.2rem; }
+    .timeline-item { position: relative; padding: 0 0 22px 22px; border-left: 2px solid rgba(56, 189, 248, .35); }
+    .timeline-item:last-child { padding-bottom: 0; border-left-color: transparent; }
+    .timeline-item::before {
+      content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px;
+      border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(14, 165, 233, .12);
+    }
+    .timeline-item h4 { margin: 0 0 4px; font-size: .98rem; }
+    .timeline-item p { margin: 0; font-size: .88rem; }
+
+    /* Contato e rodapé */
+    .contact-card {
+      padding: clamp(26px, 5vw, 48px);
+      text-align: center;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(37, 99, 235, .18), transparent 45%),
+        var(--surface);
+    }
+    .contact-card h2::after { margin-inline: auto; }
+    .contact-card > p { max-width: 590px; margin: 18px auto 26px; }
+    .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 24px; }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 10px; min-height: 46px;
+      padding: 10px 15px; color: var(--text); background: var(--surface-2);
+      border: 1px solid var(--line); border-radius: 13px; font-size: .88rem; font-weight: 600;
+      overflow-wrap: anywhere; transition: border-color .2s ease, transform .2s ease;
+    }
+    .contact-link i { color: var(--accent); font-size: 1.05rem; }
+    .contact-link:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .footer { padding: 26px 0; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .footer p { margin: 0; font-size: .8rem; }
+    .back-top { color: var(--accent); font-size: .88rem; font-weight: 700; }
+    .back-top:hover { text-decoration: underline; }
+
+    /* Entrada ao rolar */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    @media (min-width: 1000px) {
+      .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .nav-links { gap: 13px; }
+      .nav-links a { font-size: .8rem; }
+      .hero-grid { gap: 36px; }
+    }
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 74px; }
+      .container { width: min(100% - 32px, 600px); }
+      .section { padding: 70px 0; }
+      .nav-wrap { min-height: 68px; }
+      .menu-toggle { display: inline-grid; }
+      .nav-actions { gap: 9px; }
+      .nav-links {
+        position: absolute; top: calc(100% + 1px); left: 0; right: 0;
+        display: none; flex-direction: column; align-items: stretch; gap: 0;
+        padding: 10px 20px 18px; background: var(--header);
+        border-bottom: 1px solid var(--line); backdrop-filter: blur(16px);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 4px; font-size: .94rem; }
+      .hero { min-height: auto; padding: 112px 0 64px; }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 38px; }
+      .hero-copy { order: 2; }
+      .hero-visual { order: 1; }
+      .hero h1 { margin-inline: auto; font-size: clamp(2.35rem, 10vw, 3.5rem); }
+      .hero-description { margin-inline: auto; }
+      .hero-location, .hero-buttons { justify-content: center; }
+      .about-grid, .skills-grid, .timeline-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .about-highlights { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 420px) {
+      .brand { max-width: 180px; font-size: .88rem; }
+      .about-highlights { grid-template-columns: 1fr; }
+      .hero-buttons { flex-direction: column; }
+      .hero-buttons .btn { width: 100%; }
+      .contact-links { flex-direction: column; }
+      .contact-link { justify-content: center; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#inicio" aria-label="Voltar ao início">MARCELA<span>.</span></a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+        <a href="#sobre">Sobre mim</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#formacao">Formação</a>
+        <a href="#certificados">Certificados</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Desenvolvimento de pessoas e negócios</span>
+          <h1>Olá, sou <span class="gradient-text">Marcela</span></h1>
+          <p class="hero-role">Analista DHO | Educação Corporativa e Educação Continuada</p>
+          <p class="hero-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Campinas – SP</p>
+          <p class="hero-description">
+            Conecto educação corporativa, desenvolvimento de pessoas e visão de negócios para fortalecer equipes,
+            aprimorar experiências e apoiar resultados.
+          </p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#projetos">Ver projetos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a class="btn btn-outline" href="#contato"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Fale comigo</a>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="visual-glow" aria-hidden="true"></div>
+          <div class="profile-frame">
+            <img src="img/perfil.jpg" alt="Foto de perfil de Marcela de Fatima Vilela Castanheira">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sobre">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Trajetória profissional</span>
+          <h2>Sobre mim</h2>
+        </div>
+        <div class="about-grid">
+          <article class="panel about-copy reveal">
+            <p>
+              Sou uma profissional com ampla experiência no setor bancário, onde atuei na comercialização de produtos
+              e serviços e construí uma visão próxima das necessidades dos clientes, dos processos e dos objetivos
+              comerciais. Ao longo da trajetória, direcionei minha atuação para a Educação Corporativa, contribuindo
+              para a criação de soluções de aprendizagem, a capacitação de equipes e a melhoria da experiência do cliente,
+              sempre conectando desenvolvimento e resultados para o negócio.
+            </p>
+            <p>
+              Na área da saúde, como Analista de Educação Continuada, atuo em frentes de capacitação e onboarding de
+              colaboradores, além de treinamentos técnicos nos sistemas Tasy, Motionwise e Overmind. Também acompanho
+              a abertura e o andamento de chamados técnicos pela ferramenta ServiceNow e trabalho com NPS e indicadores
+              de Ouvidoria, atendendo demandas da Diretoria Operacional e mantendo interface com lideranças e stakeholders.
+            </p>
+            <p>
+              Consolidei parcerias com as equipes de DHO, Gente e Gestão e Psicologia Organizacional em campanhas
+              institucionais de conscientização, como Setembro Amarelo, Outubro Rosa e Novembro Azul.
+              Essa vivência fortalece minha capacidade de transitar entre educação, pessoas e negócio, com comunicação,
+              colaboração, organização e foco em melhoria contínua.
+            </p>
+          </article>
+          <div class="about-highlights reveal">
+            <article class="highlight">
+              <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+              <h3>Aprendizagem</h3>
+              <p>Capacitação, onboarding e desenvolvimento de pessoas.</p>
+            </article>
+            <article class="highlight">
+              <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+              <h3>Visão analítica</h3>
+              <p>Indicadores, acompanhamento e apoio à tomada de decisão.</p>
+            </article>
+            <article class="highlight">
+              <i class="fa-solid fa-handshake" aria-hidden="true"></i>
+              <h3>Relacionamento</h3>
+              <p>Parceria com lideranças, áreas corporativas e stakeholders.</p>
+            </article>
+            <article class="highlight">
+              <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+              <h3>Melhoria contínua</h3>
+              <p>Olhar para processos, experiência e qualidade das entregas.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="habilidades">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Conhecimentos e competências</span>
+          <h2>Habilidades</h2>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-panel reveal">
+            <h3><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Técnicas e ferramentas</h3>
+            <div class="tags">
+              <span class="tag">Power BI</span>
+              <span class="tag">Excel</span>
+              <span class="tag">White Belt</span>
+            </div>
+          </article>
+          <article class="skill-panel reveal">
+            <h3><i class="fa-solid fa-people-group" aria-hidden="true"></i> Área de atuação e competências</h3>
+            <div class="tags">
+              <span class="tag">Educação Corporativa</span>
+              <span class="tag">Educação Continuada</span>
+              <span class="tag">Indicadores</span>
+              <span class="tag">Ouvidoria</span>
+              <span class="tag">Produtos Financeiros</span>
+              <span class="tag">Satisfação do Cliente</span>
+              <span class="tag">Melhoria Contínua</span>
+              <span class="tag">Desenvolvimento de Liderança</span>
+              <span class="tag">Onboarding</span>
+              <span class="tag">Relacionamento</span>
+              <span class="tag">Comunicação</span>
+              <span class="tag">Colaboração</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projetos">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Aplicação prática</span>
+          <h2>Projetos</h2>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <img class="project-image" src="img/Aula 8 - Dashboard Tech.[extensão]" alt="Prévia do dashboard de análise de vendas de produtos eletrônicos">
+            <div class="project-content">
+              <h3>Análise de vendas – Eletrônicos</h3>
+              <p>Projeto de análise das vendas de produtos eletrônicos, com organização e exploração de informações para apoiar a leitura dos resultados.</p>
+              <div class="tags">
+                <span class="tag">Power BI</span>
+                <span class="tag">Excel</span>
+              </div>
+              <a class="project-link" href="https://bit.ly/4A076Zl" target="_blank" rel="noopener noreferrer">
+                Ver projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="formacao">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Base acadêmica</span>
+          <h2>Formação</h2>
+        </div>
+        <div class="timeline-grid">
+          <article class="timeline-card reveal">
+            <h3><i class="fa-solid fa-book-open" aria-hidden="true"></i> Formação acadêmica</h3>
+            <div class="timeline-item">
+              <h4>Pedagogia</h4>
+              <p>ASMEC · 2005</p>
+            </div>
+            <div class="timeline-item">
+              <h4>Psicopedagogia Clínica e Institucional</h4>
+              <p>UniAlphaville · 2025 · Concluído</p>
+            </div>
+            <div class="timeline-item">
+              <h4>Educação Especial – TEA</h4>
+              <p>UniAlphaville · 2026 · Concluído</p>
+            </div>
+          </article>
+          <article class="timeline-card reveal" id="certificados">
+            <h3><i class="fa-solid fa-award" aria-hidden="true"></i> Certificados</h3>
+            <div class="timeline-item">
+              <h4>Power BI e Modelagem</h4>
+              <p>Fundação Bradesco · 2026</p>
+            </div>
+            <div class="timeline-item">
+              <h4>NR1</h4>
+              <p>Unicoskill · 2026</p>
+            </div>
+            <div class="timeline-item">
+              <h4>White Belt</h4>
+              <p>Escola de Métodos · 2026</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="container">
+        <div class="contact-card reveal">
+          <span class="eyebrow">Vamos conversar</span>
+          <h2>Contato</h2>
+          <p>Estou aberta a conexões e oportunidades para contribuir com projetos que integrem desenvolvimento de pessoas, educação e resultados.</p>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:marcelacastanheira1805@gmail.com">
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i> E-mail
+            </a>
+            <a class="contact-link" href="https://wa.me/5519993244508" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
+            </a>
+            <a class="contact-link" href="https://www.linkedin.com/in/marcelavilelacastanheira" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn
+            </a>
+          </div>
+          <a class="btn btn-primary" href="curriculo.pdf" download>
+            <i class="fa-solid fa-download" aria-hidden="true"></i> Baixar currículo
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 MARCELA DE FATIMA VILELA CASTANHEIRA</p>
+      <a class="back-top" href="#inicio">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // Tema: respeita a escolha salva e usa o tema escuro como padrão.
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    const initialTheme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
+
+    function applyTheme(theme) {
+      root.dataset.theme = theme;
+      const icon = themeToggle.querySelector("i");
+      icon.className = theme === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon";
+      themeToggle.setAttribute(
+        "aria-label",
+        theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"
+      );
+      localStorage.setItem("portfolio-theme", theme);
+    }
+
+    applyTheme(initialTheme);
+    themeToggle.addEventListener("click", () => {
+      applyTheme(root.dataset.theme === "dark" ? "light" : "dark");
+    });
+
+    // Menu mobile: fecha após selecionar uma seção.
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    function closeMenu() {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Abrir menu");
+      menuToggle.querySelector("i").className = "fa-solid fa-bars";
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
+      menuToggle.querySelector("i").className = isOpen ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    // Animação de entrada ao rolar, com suporte a movimento reduzido.
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const revealItems = document.querySelectorAll(".reveal");
+
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      revealItems.forEach(item => item.classList.add("visible"));
+    } else {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealItems.forEach(item => observer.observe(item));
+    }
+  </script>
+</body>
+</html>
